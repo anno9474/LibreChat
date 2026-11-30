@@ -45,6 +45,9 @@ jest.mock('~/hooks', () => ({
     toggleFavoriteAgent: mockToggleFavoriteAgent,
   }),
   useLocalize: () => (key: string) => key,
+  useLocalizedConfig:
+    () => (value: string | Record<string, string> | undefined, fallback: string) =>
+      typeof value === 'string' ? value : (value?.['en'] ?? fallback),
 }));
 
 jest.mock('~/components/Chat/Menus/Endpoints/useActiveItem', () => ({

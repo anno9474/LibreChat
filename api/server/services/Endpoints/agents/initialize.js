@@ -74,6 +74,7 @@ const {
   isEphemeralAgentId,
   resolveSpecUserToggle,
   resolveSpecSkillsEnabled,
+  resolveLocalizedString,
   resolveAllowedStatefulCodeEnvironments,
 } = require('librechat-data-provider');
 const {
@@ -1934,7 +1935,7 @@ const initializeClientWithProvider = async ({
 
   const sender = resolveSender({
     agent: primaryConfig,
-    specLabel: selectedModelSpec?.label,
+    specLabel: resolveLocalizedString(selectedModelSpec?.label),
     endpointOption: {
       ...endpointOption,
       model: endpointOption.model_parameters.model,

@@ -3,12 +3,14 @@ import {
   isEphemeralAgentId,
   getEphemeralSender,
   appendAgentIdSuffix,
+  resolveLocalizedString,
   encodeEphemeralAgentId,
 } from 'librechat-data-provider';
 import type {
   Agents,
   TMessage,
   TConversation,
+  LocalizedString,
   TEndpointsConfig,
   TMessageContentParts,
   TEditedContent,
@@ -54,7 +56,7 @@ export const createDualMessageContent = (
   primaryConvo: TConversation,
   addedConvo: TConversation,
   endpointsConfig?: TEndpointsConfig,
-  modelSpecs?: { name: string; label?: string }[],
+  modelSpecs?: { name: string; label?: LocalizedString }[],
 ): TMessageContentParts[] => {
   // For real agents (agent_id starts with "agent_"), use agent_id directly
   // Otherwise create ephemeral ID from endpoint/model
@@ -71,7 +73,7 @@ export const createDualMessageContent = (
         : undefined;
     const primarySender = getEphemeralSender({
       modelLabel: primaryConvo.modelLabel,
-      specLabel: primarySpec?.label,
+      specLabel: resolveLocalizedString(primarySpec?.label),
       modelDisplayLabel: primaryEndpoint
         ? endpointsConfig?.[primaryEndpoint]?.modelDisplayLabel
         : undefined,
@@ -111,7 +113,7 @@ export const createDualMessageContent = (
         : undefined;
     const addedSender = getEphemeralSender({
       modelLabel: addedConvo.modelLabel,
-      specLabel: addedSpec?.label,
+      specLabel: resolveLocalizedString(addedSpec?.label),
       modelDisplayLabel: addedEndpoint
         ? endpointsConfig?.[addedEndpoint]?.modelDisplayLabel
         : undefined,

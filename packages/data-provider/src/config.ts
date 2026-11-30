@@ -22,6 +22,15 @@ import {
   MAX_PII_PATTERN_LENGTH,
 } from './filters';
 import {
+  EModelEndpoint,
+  eModelEndpointSchema,
+  isAgentsEndpoint,
+  eReasoningEffortSchema,
+  eReasoningParameterFormatSchema,
+  eReasoningResponseKeySchema,
+  localizedStringSchema,
+} from './schemas';
+import {
   REFILL_INTERVAL_UNITS,
   BALANCE_DISPLAY_MODES,
   BALANCE_REFILL_MODES,
@@ -29,14 +38,6 @@ import {
   DEFAULT_BALANCE_RESERVATION_TTL_MS,
   parseRefillAnchor,
 } from './balance';
-import {
-  EModelEndpoint,
-  eModelEndpointSchema,
-  isAgentsEndpoint,
-  eReasoningEffortSchema,
-  eReasoningParameterFormatSchema,
-  eReasoningResponseKeySchema,
-} from './schemas';
 import { scheduledMCPResourceBindingSchema } from './types/scheduleConsent';
 import { partialWithoutDefaults } from './zod';
 
@@ -46,6 +47,7 @@ export const tenantIdSchema = z
   .max(128)
   .regex(/^[-a-zA-Z0-9_.]+$/, 'must be a valid tenant id without whitespace')
   .refine((tenantId) => tenantId !== '__SYSTEM__', 'system tenant is not allowed');
+export type { LocalizedString } from './schemas';
 
 export const AGENT_BACKGROUND_COMPLETION_RESULT_MAX_CHARS_DEFAULT = 24 * 1024;
 export const AGENT_BACKGROUND_COMPLETION_RESULT_MAX_CHARS_HARD_MAX = 64 * 1024;
@@ -3245,9 +3247,6 @@ const termsOfServiceSchema = z.object({
 });
 
 export type TTermsOfService = z.infer<typeof termsOfServiceSchema>;
-
-// Schema for localized string (either simple string or language-keyed object)
-const localizedStringSchema = z.union([z.string(), z.record(z.string(), z.string())]);
 
 export const mcpRefreshDefaults = {
   toolsRefreshInterval: 5 * 60 * 1000,

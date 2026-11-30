@@ -1,4 +1,9 @@
-import { getResponseSender, getEphemeralSender, isAgentsEndpoint } from 'librechat-data-provider';
+import {
+  isAgentsEndpoint,
+  getResponseSender,
+  getEphemeralSender,
+  resolveLocalizedString,
+} from 'librechat-data-provider';
 import type { TModelSpec, TEndpointOption, TEndpointsConfig } from 'librechat-data-provider';
 
 /**
@@ -22,7 +27,7 @@ export function resolveSender(
   const modelSpec = specName ? modelSpecs?.find((spec) => spec.name === specName) : undefined;
   const sender = getEphemeralSender({
     modelLabel: endpointOption.modelLabel,
-    specLabel: modelSpec?.label,
+    specLabel: resolveLocalizedString(modelSpec?.label),
     modelDisplayLabel,
   });
   return sender || getResponseSender({ ...endpointOption, modelDisplayLabel });

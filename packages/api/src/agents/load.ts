@@ -5,6 +5,7 @@ import {
   isEphemeralAgentId,
   getEphemeralSender,
   resolveSpecArtifacts,
+  resolveLocalizedString,
   encodeEphemeralAgentId,
   resolveMCPAppsPolicy,
   resolveSpecUserToggles,
@@ -157,7 +158,7 @@ export async function loadEphemeralAgent(
 
   const sender = getEphemeralSender({
     modelLabel: (model_parameters as AgentModelParameters & { modelLabel?: string })?.modelLabel,
-    specLabel: modelSpec?.label,
+    specLabel: resolveLocalizedString(modelSpec?.label),
     modelDisplayLabel: (endpointConfig as { modelDisplayLabel?: string } | undefined)
       ?.modelDisplayLabel,
   });

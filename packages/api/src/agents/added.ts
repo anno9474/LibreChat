@@ -6,6 +6,7 @@ import {
   getEphemeralSender,
   appendAgentIdSuffix,
   resolveSpecArtifacts,
+  resolveLocalizedString,
   encodeEphemeralAgentId,
   resolveMCPAppsPolicy,
   resolveSpecUserToggles,
@@ -177,7 +178,7 @@ export async function loadAddedAgent(
 
     const sender = getEphemeralSender({
       modelLabel: rest.modelLabel,
-      specLabel: modelSpec?.label,
+      specLabel: resolveLocalizedString(modelSpec?.label),
       modelDisplayLabel: endpointConfig?.modelDisplayLabel as string | undefined,
     });
     const ephemeralId = encodeEphemeralAgentId({ endpoint, model, sender, index: 1 });
@@ -273,7 +274,7 @@ export async function loadAddedAgent(
 
   const sender = getEphemeralSender({
     modelLabel: rest.modelLabel,
-    specLabel: modelSpec?.label,
+    specLabel: resolveLocalizedString(modelSpec?.label),
     modelDisplayLabel: endpointConfig?.modelDisplayLabel as string | undefined,
   });
   const ephemeralId = encodeEphemeralAgentId({ endpoint, model, sender, index: 1 });
